@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sensory Map — Bliss Plaza</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- p5.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="left">
+      <h1>Sensory Map — Bliss Plaza</h1>
+
+      <div class="controls">
+        <h2>View Mode</h2>
+        <div class="row" id="viewButtons">
+          <button data-mode="sound" class="active">Sound</button>
+          <button data-mode="temperature">Temperature</button>
+          <button data-mode="humidity">Humidity</button>
+          <button data-mode="frequency">Frequency</button>
+          <button data-mode="combined">Combined</button>
+        </div>
+
+        <h2>Day & Playback</h2>
+        <div class="row">
+          <label>Day</label>
+          <select id="daySelect">
+            <option value="all" selected>All</option>
+            <option value="Day 1">Day 1 (10m)</option>
+            <option value="Day 2">Day 2 (15m)</option>
+            <option value="Day 3">Day 3 (20m)</option>
+          </select>
+          <button id="playBtn">▶ Play</button>
+          <button id="pauseBtn">⏸ Pause</button>
+        </div>
+
+        <div class="row">
+          <label>Time Scrub</label>
+          <input id="timeSlider" type="range" min="0" max="0" value="0" step="1" style="width:100%" />
+        </div>
+
+        <div class="legend">
+          <span class="pill">Sound → size</span>
+          <span class="pill">Temp → hue</span>
+          <span class="pill">Humidity → alpha</span>
+          <span class="pill">Freq → bars</span>
+        </div>
+
+        <div class="footer" style="margin-top:10px">
+        </div>
+      </div>
+    </aside>
+
+    <main class="right">
+      <div class="row topbar">
+        <div>Now: <span id="nowText">—</span></div>
+        <div>FPS: <span id="fpsText">—</span></div>
+      </div>
+      <div id="canvasHolder" class="chart-shell"></div>
+      <div class="analysis-panel">
+        <h3>Live Narrative</h3>
+        <p id="analysisText">Load a dataset to see the evolving sensory story for Bliss Plaza.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
